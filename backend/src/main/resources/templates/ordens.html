@@ -1,0 +1,86 @@
+<!DOCTYPE HTML>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acompanhamento das ordens de serviço da barbearia.">
+    <title>Ordens de Serviço — Linha Fina</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/assets/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <script th:src="@{/js/index.js}" defer></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+        <a class="sidebar-marca" th:href="@{/}"><span class="marca-nome">Linha <span class="marca-nome-destaque">Fina</span></span></a>
+        <nav class="sidebar-nav">
+            <a class="nav-item" th:href="@{/}">Dashboard</a>
+            <a class="nav-item" th:href="@{/clientes}">Clientes</a>
+            <a class="nav-item" th:href="@{/ordens}" aria-current="page">Ordens de Serviço</a>
+        </nav>
+        <div class="sidebar-rodape"><a class="nav-item" th:href="@{/sair}">Sair</a></div>
+    </aside>
+    <div class="conteudo">
+        <header class="header"><div class="header-trilha">Linha Fina / <strong>Ordens de Serviço</strong></div></header>
+        <main class="conteudo-main">
+            <div class="pagina-cabecalho">
+                <div>
+                    <h1 class="pagina-titulo">Ordens de Serviço</h1>
+                    <p class="pagina-descricao">Registre e acompanhe os serviços da barbearia.</p>
+                </div>
+                <a class="btn btn--primario" th:href="@{/ordem}">Nova OS</a>
+            </div>
+            <p class="mensagem mensagem-erro" role="alert" th:text="${erro}"></p>
+            <p class="mensagem mensagem-sucesso" role="status" th:text="${mensagem}"></p>
+            <section class="card-surface tabela-card">
+                <div class="tabela-ferramentas">
+                    <div class="busca-campo">
+                        <label class="sr-only" for="buscaOrdens">Buscar ordem</label>
+                        <input class="input-base" id="buscaOrdens" type="search" placeholder="Buscar por código, cliente ou serviço…">
+                    </div>
+                    <label class="sr-only" for="filtroStatus">Filtrar por status</label>
+                    <select class="input-base" id="filtroStatus">
+                        <option value="">Todos os status</option>
+                        <option value="Pendente">Pendente</option>
+                        <option value="Em andamento">Em andamento</option>
+                        <option value="Concluída">Concluída</option>
+                        <option value="Cancelada">Cancelada</option>
+                    </select>
+                    <span class="contagem-filtro"><span th:text="${ordens.size()}">0</span> registro(s)</span>
+                </div>
+                <div class="tabela-rolagem" role="region" aria-label="Tabela de ordens com rolagem horizontal" tabindex="0">
+                    <table class="tabela" id="tabelaOrdens">
+                        <thead>
+                        <tr><th>Código</th><th>Cliente</th><th>Serviço</th><th>Valor</th><th>Entrada</th><th>Previsão</th><th>Status</th><th>Ações</th></tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="ordem : ${ordens}">
+                            <td class="texto-medio tnum" th:text="${ordem.codigo}">OS-000000</td>
+                            <td th:text="${ordem.cliente.nome}">Cliente</td>
+                            <td class="texto-suave" th:text="${ordem.descricaoServico}">Serviço</td>
+                            <td class="tnum">R$ <span th:text="${ordem.valor}">0.00</span></td>
+                            <td class="tnum" th:text="${ordem.dataEntrada}">Data</td>
+                            <td class="tnum" th:text="${ordem.dataPrevistaEntrega}">Data</td>
+                            <td><span class="badge" th:text="${ordem.statusRotulo}">Pendente</span></td>
+                            <td>
+                                <div class="acoes-linha">
+                                    <form th:action="@{/ordem/editar}" method="post">
+                                        <input type="hidden" name="id" th:value="${ordem.id}">
+                                        <button class="btn btn--secundario btn--sm" type="submit">Editar</button>
+                                    </form>
+                                    <form th:action="@{/ordem/excluir}" method="post" onsubmit="return confirmarExclusao()">
+                                        <input type="hidden" name="id" th:value="${ordem.id}">
+                                        <button class="btn btn--perigo btn--sm" type="submit">Excluir</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+</body>
+</html>

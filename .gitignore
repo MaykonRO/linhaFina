@@ -1,0 +1,39 @@
+# Dependências
+node_modules
+dist
+
+# Ambiente / segredos
+.env
+*.local
+backend/src/main/resources/application-local.properties
+
+# Ferramentas e referências locais (não versionar binários nem clones)
+.tools/
+.referencias/
+
+# Backups locais anteriores a mudanças destrutivas
+backups/
+
+# Execução local do backend
+backend/data/
+backend/uploads/
+target/
+*.log
+
+# Resultados locais de testes
+tests/artifacts/
+docs/validacao/*.png
+docs/validacao/layout.json
+docs/validacao/producao-*.json
+
+# Sistema e arquivos temporários do Office
+.DS_Store
+Thumbs.db
+~$*
+
+# Editores
+.vscode/
+.idea/
+
+# Material de ferramenta de design (revisões e superfícies) — não faz parte do produto
+.impeccable/

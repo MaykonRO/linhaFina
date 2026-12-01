@@ -1,0 +1,48 @@
+previews:
+  generation: off
+
+services:
+  - type: web
+    name: linha-fina-api
+    runtime: docker
+    repo: https://github.com/MaykonRO/linhaFina
+    branch: main
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /login
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: linha-fina-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: linha-fina-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: linha-fina-db
+          property: database
+      - key: DB_USER
+        fromDatabase:
+          name: linha-fina-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: linha-fina-db
+          property: password
+
+  - type: web
+    name: linha-fina-web
+    runtime: static
+    repo: https://github.com/MaykonRO/linhaFina
+    branch: main
+    buildCommand: echo "Pagina de redirecionamento para a aplicacao Spring Boot"
+    staticPublishPath: front
+
+databases:
+  - name: linha-fina-db
+    databaseName: linhafina
+    user: linhafina
+    plan: free

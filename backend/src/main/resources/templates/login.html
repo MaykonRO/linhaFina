@@ -1,0 +1,65 @@
+<!DOCTYPE HTML>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acesse o sistema Linha Fina da barbearia.">
+    <title>Entrar — Linha Fina</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/assets/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+    <script th:src="@{/js/index.js}" defer></script>
+</head>
+<body>
+<div class="login-pagina">
+    <aside class="login-painel">
+        <div class="login-arte" aria-hidden="true">
+            <svg viewBox="0 0 400 400">
+                <path d="M60 210 C120 210 105 90 190 90 C275 90 258 210 320 210" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 14"></path>
+                <path d="M40 260 C130 260 118 130 210 130 C302 130 290 260 372 260" fill="none" stroke="#3B82F6" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 12"></path>
+            </svg>
+        </div>
+        <div class="login-painel-conteudo">
+            <a class="sidebar-marca" th:href="@{/login}">
+                <svg class="marca-simbolo" viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M5 20 C11 20 10 11 16 11 C22 11 21 20 27 20" fill="none" stroke="#8B5CF6" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="1 6"></path>
+                    <circle cx="27" cy="20" r="2" fill="#3B82F6"></circle>
+                </svg>
+                <span class="marca-nome">Linha <span class="marca-nome-destaque">Fina</span></span>
+            </a>
+            <p class="login-apresentacao">Clientes e ordens de serviço da barbearia em um só lugar.</p>
+        </div>
+        <ul class="login-destaques">
+            <li class="login-destaque">Cadastro e contato dos clientes</li>
+            <li class="login-destaque">Serviços com valores, prazos e status</li>
+            <li class="login-destaque">Acesso simples às tarefas essenciais</li>
+        </ul>
+        <p class="login-nota-academica">Projeto acadêmico com Spring Boot, JDBC e PostgreSQL.</p>
+    </aside>
+    <main class="login-formulario">
+        <div class="login-cartao">
+            <div class="login-marca-mobile">
+                <span class="marca-nome">Linha <span class="marca-nome-destaque">Fina</span></span>
+            </div>
+            <h1 class="login-titulo">Entrar na barbearia</h1>
+            <p class="login-subtitulo">Informe seus dados para acessar o sistema.</p>
+            <p class="mensagem mensagem-erro" role="alert" th:text="${erro}"></p>
+            <form class="pilha-4" th:action="@{/login}" method="post" th:object="${usuario}">
+                <div class="campo">
+                    <label class="campo-rotulo" for="email">E-mail</label>
+                    <input class="input-base" id="email" type="email" autocomplete="username" placeholder="voce@barbearia.com.br" th:field="*{email}" required>
+                </div>
+                <div class="campo">
+                    <label class="campo-rotulo" for="senha">Senha</label>
+                    <div class="login-senha-caixa">
+                        <input class="input-base" id="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha" th:field="*{senha}" required>
+                        <button class="login-olho" id="botaoSenha" type="button" onclick="mostrarSenha()">Mostrar</button>
+                    </div>
+                </div>
+                <button class="btn btn--primario largura-total" type="submit">Entrar</button>
+            </form>
+            <p class="login-aviso"><strong>Autenticação didática.</strong> As credenciais são verificadas por uma consulta JDBC explícita, usando o fluxo MVC apresentado nas aulas.</p>
+        </div>
+    </main>
+</div>
+</body>
+</html>

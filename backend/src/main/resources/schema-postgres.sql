@@ -1,0 +1,30 @@
+CREATE TABLE IF NOT EXISTS usuarios (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    email VARCHAR(160) NOT NULL UNIQUE,
+    senha VARCHAR(100) NOT NULL,
+    papel VARCHAR(30) NOT NULL DEFAULT 'DONO',
+    ativo BOOLEAN NOT NULL DEFAULT TRUE
+);
+
+CREATE TABLE IF NOT EXISTS clientes (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    telefone VARCHAR(20) NOT NULL,
+    email VARCHAR(160),
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE SEQUENCE IF NOT EXISTS ordem_servico_seq;
+
+CREATE TABLE IF NOT EXISTS ordens_servico (
+    id INTEGER PRIMARY KEY,
+    codigo VARCHAR(20) NOT NULL UNIQUE,
+    cliente_id INTEGER NOT NULL REFERENCES clientes(id),
+    descricao_servico TEXT NOT NULL,
+    valor NUMERIC(12, 2) NOT NULL,
+    data_entrada DATE NOT NULL,
+    data_prevista_entrega DATE NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

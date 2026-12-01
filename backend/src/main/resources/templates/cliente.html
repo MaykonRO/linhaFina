@@ -1,0 +1,56 @@
+<!DOCTYPE HTML>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de cliente — Linha Fina</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/assets/favicon.svg}">
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" aria-label="Navegação principal">
+        <a class="sidebar-marca" th:href="@{/}"><span class="marca-nome">Linha <span class="marca-nome-destaque">Fina</span></span></a>
+        <nav class="sidebar-nav">
+            <a class="nav-item" th:href="@{/}">Dashboard</a>
+            <a class="nav-item" th:href="@{/clientes}" aria-current="page">Clientes</a>
+            <a class="nav-item" th:href="@{/ordens}">Ordens de Serviço</a>
+        </nav>
+        <div class="sidebar-rodape"><a class="nav-item" th:href="@{/sair}">Sair</a></div>
+    </aside>
+    <div class="conteudo">
+        <header class="header"><div class="header-trilha">Clientes / <strong>Formulário</strong></div></header>
+        <main class="conteudo-main">
+            <div class="pagina-cabecalho">
+                <div>
+                    <h1 class="pagina-titulo">Cadastro de cliente</h1>
+                    <p class="pagina-descricao">Informe ou atualize os dados de contato.</p>
+                </div>
+            </div>
+            <p class="mensagem mensagem-erro" role="alert" th:text="${erro}"></p>
+            <form class="card-surface cartao-padrao largura-max-form pilha-4" th:action="@{/cliente}" method="post" th:object="${cliente}">
+                <input type="hidden" th:field="*{id}">
+                <div class="grade-form">
+                    <div class="campo campo-largo">
+                        <label class="campo-rotulo" for="nome">Nome completo</label>
+                        <input class="input-base" id="nome" type="text" maxlength="120" placeholder="Nome do cliente" th:field="*{nome}" required>
+                    </div>
+                    <div class="campo">
+                        <label class="campo-rotulo" for="telefone">Telefone</label>
+                        <input class="input-base" id="telefone" type="tel" maxlength="20" placeholder="(11) 98765-4321" th:field="*{telefone}" required>
+                    </div>
+                    <div class="campo">
+                        <label class="campo-rotulo" for="email">E-mail</label>
+                        <input class="input-base" id="email" type="email" maxlength="160" placeholder="cliente@email.com" th:field="*{email}">
+                    </div>
+                </div>
+                <div class="confirmar-acoes borda-superior">
+                    <a class="btn btn--secundario" th:href="@{/clientes}">Cancelar</a>
+                    <button class="btn btn--primario" type="submit">Salvar cliente</button>
+                </div>
+            </form>
+        </main>
+    </div>
+</div>
+</body>
+</html>
